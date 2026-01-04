@@ -1,0 +1,13 @@
+# local.rules (portfolio samples)
+
+# ICMP Ping
+alert icmp any any -> $HOME_NET any (msg:"ICMP Ping Detected"; sid:1000001; rev:1;)
+
+# Nmap TCP SYN scan (common signature pattern)
+alert tcp any any -> $HOME_NET any (flags:S; msg:"Possible Nmap SYN Scan"; threshold:type both, track by_src, count 20, seconds 10; sid:1000002; rev:1;)
+
+# Suspicious HTTP User-Agent (example)
+alert tcp any any -> $HOME_NET 80 (msg:"Suspicious HTTP User-Agent (sqlmap)"; flow:to_server,established; content:"User-Agent|3a| sqlmap"; http_header; sid:1000003; rev:1;)
+
+# DNS query visibility (demo placeholder)
+alert udp $HOME_NET any -> any 53 (msg:"DNS Query Detected (review for tunneling)"; sid:1000004; rev:1;)
